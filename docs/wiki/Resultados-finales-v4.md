@@ -112,7 +112,7 @@ El cambio más importante corresponde al recall, que pasa de 93,92 % (validació
 Durante la investigación se examinaron:
 - Ramas individuales RGB y FFT frente a fusión, y ensembles de tres semillas.
 - Comparación emparejada de **2 vs. 4 clips**, con bootstrap por grupos. Para \`fusion_mean\`: AUC 2 clips = 0,973589 y AUC 4 clips = 0,985436, diferencia = +0,011847, IC 95 % exploratorio [0,001644; 0,023193].
-- Experimentos de entrenamiento de la semilla 42, con 15 frente a 30 épocas, scheduler coseno con warmup y pesos EMA (brazos A, B, C, D). Se mantuvieron como ablationes exploratorias y **no sustituyeron** el ensemble seleccionado antes del test.
+- Experimentos de entrenamiento de la semilla 42, con 15 frente a 30 épocas, scheduler coseno con warmup y pesos EMA (brazos A, B, C, D). Se mantuvieron como ablaciones exploratorias y **no sustituyeron** el ensemble seleccionado antes del test.
 
 No se realizaron entrenamientos ni optimizaciones basados en el test.
 
@@ -127,7 +127,7 @@ No se realizaron entrenamientos ni optimizaciones basados en el test.
 
 ## 8. Reproducibilidad y artefactos
 
-El procedimiento quedó registrado en el código del repositorio y en el protocolo [\`v4/FINAL_EVALUATION_PROTOCOL.md\`](../../v4/FINAL_EVALUATION_PROTOCOL.md).
+El procedimiento quedó registrado en el código del repositorio y en el protocolo [\`v4/FINAL_EVALUATION_PROTOCOL.md\`](https://github.com/ernestoia57/Deepfake/blob/main/v4/FINAL_EVALUATION_PROTOCOL.md).
 
 Los siguientes artefactos se conservan **localmente** y deben guardarse con sus hashes, sin subir videos ni pesos accidentalmente a un repositorio público:
 

@@ -4,7 +4,8 @@ Documentación reproducible de la investigación sobre detección de videos mani
 
 ## Resultados
 
-- **[Resultados finales v4 — FF++ RAW](Resultados-finales-v4)**: resumen del protocolo, ensemble congelado de tres semillas, métricas de test, matriz de confusión, intervalos de confianza, interpretación y limitaciones.
+- **[Resultados finales v4 — FF++ RAW](Resultados-finales-v4)**: protocolo, ensemble congelado de tres semillas, métricas finales de test, matriz de confusión, intervalos de confianza y trazabilidad SHA-256.
+- **[Ablación de 2 frente a 4 clips](Ablacion-2-vs-4-clips)**: seis comparaciones emparejadas de AUC, intervalos bootstrap por grupos y métricas cross-fit de validación.
 - [Protocolo de evaluación final](https://github.com/ernestoia57/Deepfake/blob/main/v4/FINAL_EVALUATION_PROTOCOL.md): instrucciones reproducibles de congelamiento, auditoría y evaluación independiente.
 - [Protocolo v4.9 multiventana](https://github.com/ernestoia57/Deepfake/blob/main/v4/DATA_PROTOCOL_v4_9_MULTICLIP.md): evaluación pareada de dos y cuatro clips de validación.
 - [Protocolo v4.10 de entrenamiento](https://github.com/ernestoia57/Deepfake/blob/main/v4/DATA_PROTOCOL_v4_10.md): estudio exploratorio de épocas, cosine schedule y EMA.
@@ -15,4 +16,4 @@ Los resultados finales describen una evaluación binaria sobre FF++ RAW (videos 
 
 ## Estado de la documentación
 
-Esta carpeta sirve de **borrador versionado**. La Wiki del repositorio debe habilitarse antes de copiar/importar las páginas. Los resultados científicos y sus métricas permanecen sin modificación post-test.
+Esta carpeta sirve de **fuente versionada** de las páginas. La opción Wiki del repositorio está habilitada, pero las páginas no se publican automáticamente desde este directorio: se deben copiar/importar a la Wiki de GitHub. Los resultados científicos y sus métricas permanecen sin modificación post-test.

@@ -26,9 +26,9 @@ Se estudió la detección binaria de videos **REALES** y **FAKE** con un clasifi
 | Clases | REAL (0), FAKE (1) |
 | Total de videos del protocolo | 2.000 |
 | Partición | Train: 1.408; validación: 296; test: 296 |
-| Prevención de fuga | Separación por grupos de fuentes (\`source_group\`) |
+| Prevención de fuga | Separación por grupos de fuentes (`source_group`) |
 | Arquitectura | Fusión de características RGB espaciales/temporales (CNN + GRU) y frecuencia temporal FFT (CNN) |
-| Modelos congelados | \`fusion_s42\`, \`fusion_s43\`, \`fusion_s44\` (checkpoints de 15 épocas) |
+| Modelos congelados | `fusion_s42`, `fusion_s43`, `fusion_s44` (checkpoints de 15 épocas) |
 | Inferencia | 4 clips de 16 frames, recorte facial Haar prevalidado, 64 × 64 píxeles |
 | Agregación | Media de las cuatro predicciones por modelo; media de los tres modelos |
 | Umbral final | **0,5151386124760695** |
@@ -39,7 +39,7 @@ Se estudió la detección binaria de videos **REALES** y **FAKE** con un clasifi
 
 ## 3. Selección mediante validación (exploratoria)
 
-La selección del ensemble final se apoyó en métricas agrupadas mediante *cross-fitting* de umbrales por \`source_group\`. En cada fold el umbral se ajustó utilizando grupos distintos a los evaluados, mientras que el AUC se calculó sobre las puntuaciones continuas.
+La selección del ensemble final se apoyó en métricas agrupadas mediante *cross-fitting* de umbrales por `source_group`. En cada fold el umbral se ajustó utilizando grupos distintos a los evaluados, mientras que el AUC se calculó sobre las puntuaciones continuas.
 
 | Métrica | Validación: fusion mean, 4 clips |
 | --- | ---: |
@@ -82,7 +82,7 @@ Estos valores de validación son **exploratorios y posteriores a la selección d
 - **False positive rate:** 0,02702702702702703.
 - **Brier score:** 0,0689621116767086.
 - **Umbral empleado:** 0,5151386124760695, fijado antes de test.
-- **Incertidumbre:** bootstrap por \`source_group\`, 2.000 remuestreos, semilla 2026. Los IC describen variabilidad condicional y no abarcan la incertidumbre de volver a entrenar o seleccionar modelos.
+- **Incertidumbre:** bootstrap por `source_group`, 2.000 remuestreos, semilla 2026. Los IC describen variabilidad condicional y no abarcan la incertidumbre de volver a entrenar o seleccionar modelos.
 
 ### AUC de los modelos individuales en test (descriptivo)
 
@@ -111,7 +111,7 @@ El cambio más importante corresponde al recall, que pasa de 93,92 % (validació
 
 Durante la investigación se examinaron:
 - Ramas individuales RGB y FFT frente a fusión, y ensembles de tres semillas.
-- Comparación emparejada de **2 vs. 4 clips**, con bootstrap por grupos. Para \`fusion_mean\`: AUC 2 clips = 0,973589 y AUC 4 clips = 0,985436, diferencia = +0,011847, IC 95 % exploratorio [0,001644; 0,023193].
+- Comparación emparejada de **2 vs. 4 clips**, con bootstrap por grupos. Para `fusion_mean`: AUC 2 clips = 0,973589 y AUC 4 clips = 0,985436, diferencia = +0,011847, IC 95 % exploratorio [0,001644; 0,023193].
 - Experimentos de entrenamiento de la semilla 42, con 15 frente a 30 épocas, scheduler coseno con warmup y pesos EMA (brazos A, B, C, D). Se mantuvieron como ablaciones exploratorias y **no sustituyeron** el ensemble seleccionado antes del test.
 
 No se realizaron entrenamientos ni optimizaciones basados en el test.
@@ -127,14 +127,32 @@ No se realizaron entrenamientos ni optimizaciones basados en el test.
 
 ## 8. Reproducibilidad y artefactos
 
-El procedimiento quedó registrado en el código del repositorio y en el protocolo [\`v4/FINAL_EVALUATION_PROTOCOL.md\`](https://github.com/ernestoia57/Deepfake/blob/main/v4/FINAL_EVALUATION_PROTOCOL.md).
+El procedimiento quedó registrado en el código del repositorio y en el protocolo [`v4/FINAL_EVALUATION_PROTOCOL.md`](https://github.com/ernestoia57/Deepfake/blob/main/v4/FINAL_EVALUATION_PROTOCOL.md).
 
 Los siguientes artefactos se conservan **localmente** y deben guardarse con sus hashes, sin subir videos ni pesos accidentalmente a un repositorio público:
 
-- \`runs/v4_final/freeze.json\`: identidad de checkpoints, hashes, índice, umbral y referencia de validación.
-- \`runs/v4_final/test_once/final_test_report.json\`: métricas finales, intervalos de confianza y trazabilidad.
-- \`runs/v4_final/test_once/ensemble_test_predictions.csv\`: predicciones por video (manejar con cuidado las rutas/identificadores).
-- \`runs/v4_9_multiclip_val/paired_multiclip_summary.json\`: experimento de dos frente a cuatro clips.
-- Checkpoints \`runs/v4_3_fusion_15ep_s42/s43/s44/best.pt\` y sus \`config.json\`.
+- `runs/v4_final/freeze.json`: identidad de checkpoints, hashes, índice, umbral y referencia de validación.
+- `runs/v4_final/test_once/final_test_report.json`: métricas finales, intervalos de confianza y trazabilidad.
+- `runs/v4_final/test_once/ensemble_test_predictions.csv`: predicciones por video (manejar con cuidado las rutas/identificadores).
+- `runs/v4_9_multiclip_val/paired_multiclip_summary.json`: experimento de dos frente a cuatro clips.
+- Checkpoints `runs/v4_3_fusion_15ep_s42/s43/s44/best.pt` y sus `config.json`.
+
+### Comprobación independiente de los tres registros aportados
+
+Se recibieron y contrastaron `freeze.json`, `final_test_report.json` y `paired_multiclip_summary.json`. La verificación SHA-256 del archivo completo de congelamiento **coincide** con el campo `freeze_sha256` del informe de test. El modelo, el umbral, el hash del manifest y el hash del índice son consistentes entre registros.
+
+| Registro de investigación | SHA-256 del archivo completo |
+| --- | --- |
+| `freeze.json` | `c22d929a51ff26f6d709bf746e39a69772663a42a29471b04185f64500242dad` |
+| `final_test_report.json` | `954a9d7d2776b09468437d5e8a0747da594f8b3af034cc56cdcf47dfe2c5e2c3` |
+| `paired_multiclip_summary.json` | `6756c34a274e80bb46948c4e44623010e51127b1be7f413d111cd4c4ce941439` |
+
+**Identidad del sistema** (sin publicar rutas de la máquina local):
+- Manifest: `a0a1eff7dfe120da715a6a04d02d955d32d9bc1910aafbf0e1066cedad128b48`.
+- Índice de cuatro ventanas: `83508a7bdf64e62e37eacb2c83ddd4ea8e4b6eea7ac82d07f3fb8304ec497d78`.
+- Checkpoints de fusión por semillas: s42 `4966c33a3931a4338ec290046214aad6c26f61bdb320f192253e53ca4413fefe`; s43 `bfedb03e3626e0a53e01bc5719ece71c76e8328ababf10d5c238c87fea684843`; s44 `56ed650ad5d0f639da97600aef902dec2ff3b777bf730da0e2bf1704ad8c7e5c`.
+- El valor `status=frozen_val_only_no_test_access` en el archivo de congelamiento registra el estado **en el momento de congelarlo**; no niega la ejecución posterior de test, confirmada por `status=final_frozen_holdout_evaluation` en el informe final.
+
+El registro de comparación emparejada se analiza con todas sus seis configuraciones en [Ablación: 2 frente a 4 clips](Ablacion-2-vs-4-clips).
 
 **Protocolo cerrado:** no modificar pesos, semillas, clips o umbral después de la evaluación de test. Cualquier futuro sistema distinto necesitaría un nuevo diseño experimental y evaluación apropiada.

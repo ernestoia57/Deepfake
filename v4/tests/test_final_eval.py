@@ -74,7 +74,11 @@ def test_dry_run_never_executes_inference(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(fe, "preflight", lambda _: True)
     assert fe.final_test(lock, tmp_path / "out", run_test=False) is None
     assert not (tmp_path / "out").exists()
-    assert '"test_touched": false' in capsys.readouterr().out
+    output = json.loads(capsys.readouterr().out)
+    assert output["test_touched"] is False
+    assert output["mode"] == "DRY_RUN"
+    assert output["threshold"] == .54
+    assert output["output"] == str(tmp_path / "out")
     (tmp_path / "out").mkdir()
     with pytest.raises(FileExistsError, match="refusing overwrite"):
         fe.final_test(lock, tmp_path / "out", run_test=True)

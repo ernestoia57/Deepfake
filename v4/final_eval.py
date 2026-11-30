@@ -228,7 +228,7 @@ def final_test(lock_file, out, batch=4, workers=0, bootstrap=2000, run_test=Fals
         raise FileExistsError(f"Test output already exists; refusing overwrite: {out}")
     if not run_test:
         print(json.dumps(dict(mode="DRY_RUN", test_touched=False,
-                              threshold=lock["threshold"], output=out), indent=2))
+                              threshold=lock["threshold"], output=str(out)), indent=2))
         return None
     # A single user-authorized test evaluation. Do not retune after the report.
     root = Path(out)

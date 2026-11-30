@@ -12,6 +12,16 @@ Inconsistencies" (AIPR 2020); Kim et al., "Beyond Spatial Frequency:
 Pixel-wise Temporal Frequency-based Deepfake Video Detection" (ICCV 2025).
 Temporal pixel-wise FFT is **not a novel claim**.
 
+## NEW: frozen v4.9 ensemble and independent final test
+
+See [FINAL_EVALUATION_PROTOCOL.md](FINAL_EVALUATION_PROTOCOL.md).
+`python -m v4.final_eval freeze` verifies the selected 4-clip,
+three-seed fusion ensemble on validation only, locks one validation-fitted
+decision threshold, and fingerprints all weights and inputs.
+`python -m v4.final_eval test` is a no-inference dry-run by default;
+only explicit `--run-test` authorizes the one-time held-out test
+with source-group bootstrap metrics. No further model training or selection.
+
 ## NEW: v4.10 controlled learning-rate schedule and EMA training
 
 See [DATA_PROTOCOL_v4_10.md](DATA_PROTOCOL_v4_10.md). Optional
